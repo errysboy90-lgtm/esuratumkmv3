@@ -24,6 +24,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class', // Enable dark mode via class
       theme: {
         extend: {
           colors: {
@@ -136,14 +137,14 @@
   <div class="lg:ml-64 min-h-screen">
 
     <!-- TOP BAR (Sticky) -->
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 lg:px-8">
+    <header id="topbar" class="sticky top-0 z-30 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 flex items-center justify-between px-6 lg:px-8">
       <!-- Mobile Menu Toggle + Breadcrumb -->
       <div class="flex items-center space-x-4">
-        <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 hover:text-slate-900">
+        <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
           <span class="material-symbols-rounded text-2xl">menu</span>
         </button>
-        <div class="text-sm text-slate-600">
-          <span class="font-medium text-slate-900">Dashboard</span>
+        <div class="text-sm text-slate-600 dark:text-slate-400">
+          <span class="font-medium text-slate-900 dark:text-white">Dashboard</span>
           <span class="mx-2">/</span>
           <span>Overview</span>
         </div>
@@ -152,20 +153,22 @@
       <!-- Right Section -->
       <div class="flex items-center space-x-4">
         <!-- Notification Bell -->
-        <button class="relative p-2 hover:bg-slate-100 rounded-lg transition">
-          <span class="material-symbols-rounded text-slate-600">notifications</span>
+        <button class="relative p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition">
+          <span class="material-symbols-rounded text-slate-600 dark:text-slate-300">notifications</span>
           <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
         </button>
 
         <!-- Search -->
-        <button class="p-2 hover:bg-slate-100 rounded-lg transition">
-          <span class="material-symbols-rounded text-slate-600">search</span>
+        <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition">
+          <span class="material-symbols-rounded text-slate-600 dark:text-slate-300">search</span>
         </button>
 
+        <!-- Dark Mode Toggle (will be inserted by darkmode.js) -->
+
         <!-- Profile Dropdown -->
-        <button class="flex items-center space-x-2 p-2 hover:bg-slate-100 rounded-lg transition">
+        <button class="flex items-center space-x-2 p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition">
           <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-bright to-purple-vivid"></div>
-          <span class="material-symbols-rounded text-slate-600 text-lg">expand_more</span>
+          <span class="material-symbols-rounded text-slate-600 dark:text-slate-300 text-lg">expand_more</span>
         </button>
       </div>
     </header>
@@ -365,6 +368,7 @@
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/session.js"></script>
+  <script src="js/darkmode.js"></script>
   <script src="js/router.js"></script>
   <script src="js/dashboard.js"></script>
 
