@@ -68,7 +68,14 @@
       message = message || 'Sesi Anda telah berakhir. Silakan login kembali.';
       this.hapus();
 
-      if (window.location.pathname !== '/login.html') {
+      var currentPath = window.location.pathname;
+      var publicPages = ['login.html', 'index.html', ''];
+      var isPublicPage = publicPages.some(function(page) {
+        return currentPath.endsWith(page) || currentPath === '/';
+      });
+
+      // Jangan redirect jika sudah di halaman public
+      if (!isPublicPage) {
         alert(message);
         window.location.href = 'login.html';
       }

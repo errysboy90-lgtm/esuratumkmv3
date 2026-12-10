@@ -48,6 +48,9 @@
   // ============================================
 
   window.addEventListener('DOMContentLoaded', function() {
+    // PENTING: Pulihkan session dari sessionStorage SEBELUM checkAuth
+    Sesi.pulihkan();
+
     if (!checkAuth()) return;
 
     // Determine current page
