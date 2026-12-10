@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — e-SURAT UMKM v3.2</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#1A2F45',
+            'navy-light': '#2C4A66',
+            'cyan-bright': '#00D4FF'
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'heading': ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans min-h-screen flex items-center justify-center p-6" style="background: linear-gradient(135deg, #1A2F45 0%, #2C4A66 100%);">
+
+  <!-- Pattern Overlay -->
+  <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.4\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+  <!-- Login Card -->
+  <div class="relative w-full max-w-md">
+    <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-10 border border-white/20">
+      <!-- Logo & Title -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-cyan-bright to-cyan-500 rounded-2xl mb-4">
+          <span class="material-symbols-rounded text-white text-4xl">admin_panel_settings</span>
+        </div>
+        <h1 class="font-heading font-bold text-3xl text-navy mb-1">e-SURAT UMKM</h1>
+        <p class="text-slate-600 text-sm">v3.2 Digital Archive</p>
+      </div>
+
+      <!-- Alert Box (Hidden by default) -->
+      <div id="alertBox" class="hidden mb-6 p-4 rounded-lg"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
+        <!-- Username Field -->
+        <div>
+          <label for="username" class="block text-sm font-medium text-navy mb-2">
+            Username
+          </label>
+          <div class="relative">
+            <span class="material-symbols-rounded absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400">person</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              placeholder="Masukkan username"
+              class="w-full pl-12 pr-4 py-3 border-2 border-slate-200 rounded-xl focus:border-cyan-bright focus:ring-4 focus:ring-cyan-bright/10 outline-none transition bg-slate-50 focus:bg-white"
+            >
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-navy mb-2">
+            Password
+          </label>
+          <div class="relative">
+            <span class="material-symbols-rounded absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400">lock</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="Masukkan password"
+              class="w-full pl-12 pr-14 py-3 border-2 border-slate-200 rounded-xl focus:border-cyan-bright focus:ring-4 focus:ring-cyan-bright/10 outline-none transition bg-slate-50 focus:bg-white"
+            >
+            <button
+              type="button"
+              onclick="togglePassword()"
+              class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            >
+              <span id="eyeIcon" class="material-symbols-rounded">visibility_off</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div class="text-right">
+          <a href="#" class="text-sm text-cyan-bright hover:underline">Lupa Password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          id="loginBtn"
+          class="w-full bg-gradient-to-r from-cyan-bright to-cyan-500 hover:shadow-2xl hover:shadow-cyan-bright/40 text-white py-3.5 rounded-xl font-semibold text-base transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2"
+        >
+          <span id="btnText">Masuk</span>
+          <span id="btnLoader" class="hidden material-symbols-rounded animate-spin">progress_activity</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-slate-200"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-4 bg-white text-slate-500">atau</span>
+        </div>
+      </div>
+
+      <!-- Help Text -->
+      <p class="text-center text-sm text-slate-600">
+        Belum punya akun? <span class="text-cyan-bright font-medium">Hubungi administrator</span>
+      </p>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="mt-6 text-center">
+      <p class="text-white/70 text-xs leading-relaxed">
+        Sistem terlindungi dengan enkripsi SHA-256.<br>
+        Auto-logout setelah 15 menit tidak aktif.
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/session.js"></script>
+
+  <script>
+    // Toggle Password Visibility
+    function togglePassword() {
+      var input = document.getElementById('password');
+      var icon = document.getElementById('eyeIcon');
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility_off';
+      }
+    }
+
+    // Show Alert
+    function showAlert(message, type) {
+      var box = document.getElementById('alertBox');
+      box.className = 'mb-6 p-4 rounded-lg flex items-start space-x-3';
+
+      if (type === 'error') {
+        box.className += ' bg-red-50 border-2 border-red-200';
+        box.innerHTML = '<span class="material-symbols-rounded text-red-600 text-xl">error</span><div><p class="text-red-900 font-medium text-sm">' + message + '</p></div>';
+      } else if (type === 'success') {
+        box.className += ' bg-emerald-50 border-2 border-emerald-200';
+        box.innerHTML = '<span class="material-symbols-rounded text-emerald-600 text-xl">check_circle</span><div><p class="text-emerald-900 font-medium text-sm">' + message + '</p></div>';
+      }
+
+      box.classList.remove('hidden');
+
+      setTimeout(function() {
+        box.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Handle Login
+    function handleLogin(e) {
+      e.preventDefault();
+
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+
+      if (!username || !password) {
+        showAlert('Username dan password wajib diisi.', 'error');
+        return;
+      }
+
+      // Disable button
+      var btn = document.getElementById('loginBtn');
+      var btnText = document.getElementById('btnText');
+      var btnLoader = document.getElementById('btnLoader');
+
+      btn.disabled = true;
+      btnText.classList.add('hidden');
+      btnLoader.classList.remove('hidden');
+
+      // Call API
+      T('auth.login', {
+        username: username,
+        password: password
+      }, {
+        lengkap: true,
+        sesudah: [['auth.boot', {}]]
+      }).then(function(res) {
+        // Save session
+        Sesi.simpan(res.data.token, res.data.me);
+
+        // Apply boot data
+        var boot = res.sesudah && res.sesudah[0];
+        if (boot && boot.success) {
+          Sesi.terapkanBoot(boot.data);
+        }
+
+        showAlert('Login berhasil! Mengalihkan...', 'success');
+
+        setTimeout(function() {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      }).catch(function(err) {
+        btn.disabled = false;
+        btnText.classList.remove('hidden');
+        btnLoader.classList.add('hidden');
+
+        showAlert(err.message || 'Login gagal. Periksa username dan password Anda.', 'error');
+      });
+    }
+
+    // Check if already logged in
+    window.addEventListener('DOMContentLoaded', function() {
+      if (Sesi.pulihkan()) {
+        window.location.href = 'dashboard.html';
+      }
+
+      // Warm up backend
+      if (window.API && window.API.hangatkan) {
+        window.API.hangatkan('login');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Masuk — e-SURAT UMKM v3.2</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#1A2F45',
+            'cyan-bright': '#00D4FF',
+            'purple-vivid': '#AE05C6'
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'heading': ['Plus Jakarta Sans', 'sans-serif'],
+            'mono': ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans bg-slate-50">
+
+  <!-- Sidebar (sama dengan dashboard.html) -->
+  <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-navy shadow-2xl z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center space-x-3">
+        <span class="material-symbols-rounded text-cyan-bright text-3xl">description</span>
+        <div>
+          <h1 class="text-white font-heading font-bold text-xl">e-SURAT</h1>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-cyan-bright/20 text-cyan-bright">v3.2</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="px-4 py-6 space-y-1 overflow-y-auto" style="max-height: calc(100vh - 200px);">
+      <a href="dashboard.html" class="nav-item"><span class="material-symbols-rounded">dashboard</span><span>Dashboard</span></a>
+      <a href="surat-masuk.html" class="nav-item active"><span class="material-symbols-rounded">inbox</span><span>Surat Masuk</span><span class="badge badge-red">5</span></a>
+      <a href="surat-keluar.html" class="nav-item"><span class="material-symbols-rounded">send</span><span>Surat Keluar</span></a>
+      <a href="kontrak-keluar.html" class="nav-item"><span class="material-symbols-rounded">description</span><span>Kontrak Keluar</span></a>
+      <a href="kontrak-masuk.html" class="nav-item"><span class="material-symbols-rounded">input</span><span>Kontrak Masuk</span></a>
+      <a href="efaktur.html" class="nav-item"><span class="material-symbols-rounded">receipt</span><span>E-Faktur</span></a>
+      <a href="berita-acara.html" class="nav-item"><span class="material-symbols-rounded">assignment</span><span>Berita Acara</span></a>
+      <a href="arsip-penting.html" class="nav-item"><span class="material-symbols-rounded">folder_special</span><span>Arsip Penting</span></a>
+      <a href="crm.html" class="nav-item"><span class="material-symbols-rounded">contacts</span><span>CRM Kontak</span></a>
+      <a href="laporan.html" class="nav-item"><span class="material-symbols-rounded">assessment</span><span>Laporan</span></a>
+      <a href="pengaturan.html" class="nav-item"><span class="material-symbols-rounded">settings</span><span>Pengaturan</span></a>
+    </nav>
+
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 bg-navy">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-bright to-purple-vivid flex items-center justify-center text-white font-bold">A</div>
+        <div class="flex-1">
+          <p class="text-white text-sm font-medium" id="userName">Admin User</p>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-purple-vivid/30 text-purple-vivid" id="userRole">Admin</span>
+        </div>
+        <button onclick="handleLogout()" class="text-red-400 hover:bg-red-400/10 p-2 rounded-lg transition" title="Logout">
+          <span class="material-symbols-rounded text-xl">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 lg:px-8">
+      <div class="flex items-center space-x-4">
+        <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 hover:text-slate-900">
+          <span class="material-symbols-rounded text-2xl">menu</span>
+        </button>
+        <div class="text-sm text-slate-600">
+          <span class="font-medium text-slate-900">Dashboard</span>
+          <span class="mx-2">/</span>
+          <span>Surat Masuk</span>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <button class="relative p-2 hover:bg-slate-100 rounded-lg transition">
+          <span class="material-symbols-rounded text-slate-600">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+        <button class="p-2 hover:bg-slate-100 rounded-lg transition">
+          <span class="material-symbols-rounded text-slate-600">search</span>
+        </button>
+        <button class="flex items-center space-x-2 p-2 hover:bg-slate-100 rounded-lg transition">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-bright to-purple-vivid"></div>
+          <span class="material-symbols-rounded text-slate-600 text-lg">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="p-6 lg:p-8">
+
+      <!-- Page Header -->
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-3xl font-heading font-bold text-slate-900">Surat Masuk</h1>
+          <p class="text-slate-600 mt-1">Kelola pencatatan surat masuk & disposisi</p>
+        </div>
+        <button onclick="window.location.href='surat-masuk-form.html'" class="flex items-center space-x-2 bg-cyan-bright hover:shadow-lg text-white px-6 py-2.5 rounded-lg font-semibold transition">
+          <span class="material-symbols-rounded">add</span>
+          <span>Tambah Surat Masuk</span>
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-5">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <select id="filterStatus" class="filter-input">
+            <option value="">Semua Status</option>
+            <option value="DICATAT">Dicatat</option>
+            <option value="DIDISPOSISI">Didisposisi</option>
+            <option value="SELESAI">Selesai</option>
+          </select>
+
+          <input type="date" id="filterTanggalMulai" class="filter-input" placeholder="Tanggal Mulai">
+          <input type="date" id="filterTanggalAkhir" class="filter-input" placeholder="Tanggal Akhir">
+
+          <input type="text" id="filterCari" class="filter-input" placeholder="🔍 Cari asal surat...">
+        </div>
+
+        <div class="flex items-center gap-3 mt-4">
+          <button onclick="applyFilter()" class="px-4 py-2 bg-cyan-bright text-white rounded-lg hover:shadow-lg transition font-medium">
+            Filter
+          </button>
+          <button onclick="resetFilter()" class="px-4 py-2 border-2 border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition font-medium">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-slate-50 border-b-2 border-slate-200">
+                <th class="table-header"><input type="checkbox" class="rounded"></th>
+                <th class="table-header cursor-pointer hover:text-slate-900">
+                  No. Agenda
+                  <span class="material-symbols-rounded text-xs align-middle">unfold_more</span>
+                </th>
+                <th class="table-header cursor-pointer hover:text-slate-900">
+                  Tanggal Terima
+                  <span class="material-symbols-rounded text-xs align-middle">unfold_more</span>
+                </th>
+                <th class="table-header">Asal Surat</th>
+                <th class="table-header">Perihal</th>
+                <th class="table-header">Disposisi</th>
+                <th class="table-header">Status</th>
+                <th class="table-header">Scan File</th>
+                <th class="table-header">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Loading State -->
+              <tr>
+                <td colspan="9" class="py-8 text-center text-slate-500">
+                  <div class="flex items-center justify-center space-x-2">
+                    <span class="material-symbols-rounded animate-spin">progress_activity</span>
+                    <span>Memuat data...</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="border-t border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div class="text-sm text-slate-600">
+            Menampilkan <span id="paginationInfo">0-0 dari 0</span> entri
+          </div>
+          <div class="flex items-center space-x-2" id="paginationButtons">
+            <!-- Will be populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="loadingBar" class="hidden"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/surat-masuk.js"></script>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function handleLogout() {
+      if (confirm('Yakin ingin logout?')) {
+        T('auth.logout', {}).then(function() {
+          Sesi.hapus();
+          window.location.href = 'login.html';
+        }).catch(function() {
+          Sesi.hapus();
+          window.location.href = 'login.html';
+        });
+      }
+    }
+
+    function applyFilter() {
+      if (window.SuratMasuk && window.SuratMasuk.loadData) {
+        window.SuratMasuk.loadData();
+      }
+    }
+
+    function resetFilter() {
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterTanggalMulai').value = '';
+      document.getElementById('filterTanggalAkhir').value = '';
+      document.getElementById('filterCari').value = '';
+      applyFilter();
+    }
+  </script>
+</body>
+</html>
